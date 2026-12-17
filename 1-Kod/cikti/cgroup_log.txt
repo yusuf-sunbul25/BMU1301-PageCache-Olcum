@@ -1,0 +1,31 @@
+UYARI: cgroup v1: pgscan/pgsteal sayaçları grupta yok (0 yazılır).
+cgroup v1: /sys/fs/cgroup/memory/pcbench_sinir, sınır 128 MiB
+T1 sinirsiz okuma1:   2335.0 MiB/s disk= 1048840 KiB  cache'te=  100%  cgroup file=0 MiB
+T1 sinirsiz okuma2:   5046.2 MiB/s disk=       0 KiB  cache'te=  100%  cgroup file=0 MiB
+T1 sinirli  okuma1:   2644.7 MiB/s disk= 1048736 KiB  cache'te= 12.3%  cgroup file=126 MiB
+T1 sinirli  okuma2:   2297.9 MiB/s disk= 1048576 KiB  cache'te= 12.3%  cgroup file=126 MiB
+T2 sinirsiz okuma1:   2286.9 MiB/s disk= 1048840 KiB  cache'te=  100%  cgroup file=0 MiB
+T2 sinirsiz okuma2:   5261.3 MiB/s disk=       0 KiB  cache'te=  100%  cgroup file=0 MiB
+T2 sinirli  okuma1:   2652.9 MiB/s disk= 1048736 KiB  cache'te= 12.3%  cgroup file=126 MiB
+T2 sinirli  okuma2:   2644.6 MiB/s disk= 1048576 KiB  cache'te= 12.3%  cgroup file=126 MiB
+T3 sinirsiz okuma1:   2048.0 MiB/s disk= 1048840 KiB  cache'te=  100%  cgroup file=0 MiB
+T3 sinirsiz okuma2:   5320.4 MiB/s disk=       0 KiB  cache'te=  100%  cgroup file=0 MiB
+T3 sinirli  okuma1:   2590.7 MiB/s disk= 1048736 KiB  cache'te= 12.2%  cgroup file=125 MiB
+T3 sinirli  okuma2:   2537.4 MiB/s disk= 1048576 KiB  cache'te= 12.3%  cgroup file=126 MiB
+T4 sinirsiz okuma1:   2620.8 MiB/s disk= 1048840 KiB  cache'te=  100%  cgroup file=0 MiB
+T4 sinirsiz okuma2:   5667.7 MiB/s disk=       0 KiB  cache'te=  100%  cgroup file=0 MiB
+T4 sinirli  okuma1:   2913.3 MiB/s disk= 1048736 KiB  cache'te= 12.3%  cgroup file=126 MiB
+T4 sinirli  okuma2:   2661.0 MiB/s disk= 1048576 KiB  cache'te= 12.3%  cgroup file=126 MiB
+T5 sinirsiz okuma1:   2555.3 MiB/s disk= 1048840 KiB  cache'te=  100%  cgroup file=0 MiB
+T5 sinirsiz okuma2:   5783.3 MiB/s disk=       0 KiB  cache'te=  100%  cgroup file=0 MiB
+T5 sinirli  okuma1:   2891.6 MiB/s disk= 1048736 KiB  cache'te= 12.3%  cgroup file=126 MiB
+T5 sinirli  okuma2:   2367.6 MiB/s disk= 1048576 KiB  cache'te= 12.3%  cgroup file=126 MiB
+cgroup v1 /sys/fs/cgroup/memory/pcbench_sinir, sınır 128 MiB
+oom_kill=0
+== memory.stat (seçme)
+cache 132427776
+rss 0
+workingset_refault_file 1310735
+inactive_file 132120576
+active_file 307200
+Bitti: /home/user/BMU1301_24080410025/1-Kod/sonuclar/cgroup.csv, /home/user/BMU1301_24080410025/1-Kod/cikti/cgroup.txt

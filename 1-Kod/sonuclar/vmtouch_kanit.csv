@@ -1,0 +1,9 @@
+adim,aciklama,yerlesik_sayfa,toplam_sayfa,yuzde,cached_mb
+1,"drop_caches sonrası (soğuk)",0,65536,0,149
+2,"dd ile ilk yarı okundu",33024,65536,50.4,278
+3,"O_DIRECT ile tamamı okundu",33024,65536,50.4,278
+4,"read() ile tamamı okundu",65536,65536,100,405
+5,"tekrar drop_caches",0,65536,0,148
+6,"mmap ile tamamı okundu",65536,65536,100,405
+7,"vmtouch -e (posix_fadvise DONTNEED)",0,65536,0,149
+8,"vmtouch -t (tamamı belleğe)",65536,65536,100,405

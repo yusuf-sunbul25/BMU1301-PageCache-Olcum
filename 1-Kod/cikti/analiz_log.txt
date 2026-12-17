@@ -1,0 +1,12 @@
+ozet.csv, ozet.md, grafik_hiz.png, grafik_disk.png
+grafik_vmtouch.png
+grafik_baski.png
+  baskı A_son_yuzde: 36.66 ± 0.05 (n=5)
+  baskı B_son_yuzde: 0.00 ± 0.00 (n=5)
+  baskı pgsteal_fark: 0.00 ± 0.00 (n=5)
+  baskı B_yarilanma_s: 3.04 ± 0.00 (n=5)
+  baskı A_yarilanma_s: 5.26 ± 0.01 (n=5)
+  baskı A_sonra_okuma_s: 0.09 ± 0.00 (n=5)
+  baskı A_sonra_disk_kb: 165990.40 ± 140.22 (n=5)
+  baskı oom_kill: 0.00 ± 0.00 (n=5)
+cgroup_ozet.csv

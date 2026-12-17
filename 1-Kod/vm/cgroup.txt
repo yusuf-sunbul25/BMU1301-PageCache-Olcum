@@ -1,0 +1,2 @@
+$ bash -c stat -fc %T /sys/fs/cgroup; cat /sys/fs/cgroup/cgroup.controllers 2>/dev/null; cat /sys/fs/cgroup/cgroup.subtree_control 2>/dev/null
+tmpfs

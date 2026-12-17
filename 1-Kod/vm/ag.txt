@@ -1,0 +1,9 @@
+$ bash -c ip -br addr; echo; ip route; echo; grep -v "^#" /etc/resolv.conf 2>/dev/null; echo; cat /etc/netplan/*.yaml 2>/dev/null
+bash: line 1: ip: command not found
+
+bash: line 1: ip: command not found
+
+nameserver 203.0.113.53
+nameserver 10.255.255.53
+options timeout:2 attempts:3
+

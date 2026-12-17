@@ -1,0 +1,19 @@
+$ bash -c sysctl vm 2>/dev/null | grep -E "swappiness|vfs_cache_pressure|dirty|min_free_kbytes|watermark|overcommit|page-cluster"
+vm.dirty_background_bytes = 0
+vm.dirty_background_ratio = 10
+vm.dirty_bytes = 0
+vm.dirty_expire_centisecs = 3000
+vm.dirty_ratio = 20
+vm.dirty_writeback_centisecs = 500
+vm.dirtytime_expire_seconds = 43200
+vm.min_free_kbytes = 67584
+vm.nr_overcommit_hugepages = 0
+vm.overcommit_kbytes = 0
+vm.overcommit_memory = 0
+vm.overcommit_ratio = 50
+vm.page-cluster = 3
+vm.swappiness = 60
+vm.vfs_cache_pressure = 100
+vm.vfs_cache_pressure_denom = 100
+vm.watermark_boost_factor = 15000
+vm.watermark_scale_factor = 10

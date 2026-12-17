@@ -1,0 +1,54 @@
+### Test 1: O_DIRECT, hizasız blok (1000 bayt)
+$ /home/user/BMU1301_24080410025/1-Kod/bin/pcbench -m direct -f /var/tmp/pcbench/test_256M.bin -b 1000
+HATA: read(): Invalid argument (errno=22)
+  ipucu: O_DIRECT tampon adresi, blok boyutu ve dosya konumu 4096 baytın katı olmalı
+çıkış kodu: 2
+
+### Test 2: O_DIRECT, tmpfs üstündeki dosya
+çekirdek: 6.18.44-fc-v2641
+$ /home/user/BMU1301_24080410025/1-Kod/bin/pcbench -m direct -f /dev/shm/pc_tmpfs.bin
+direct,8388608,1048576,0.003187,2509.9,260,0,0,48bf61f078c3af6c
+çıkış kodu: 0
+
+tmpfs dosyası O_DIRECT okumadan sonra da bellekte (diskten okunan 0 KiB):
+  Resident Pages: 2048/2048  8M/8M  100%
+
+### Test 3: mmap ile okurken dosya kısaltılıyor
+HATA: SIGBUS: eşlenen dosya okuma sırasında kısaldı (konum ~48234496 bayt). Eşlenen sayfanın dosyada karşılığı yok.
+(1. saniyede dosya 4 MiB'ye kısaltıldı)
+çıkış kodu: 3 (3 = SIGBUS yakalandı)
+
+### Test 4: okuma ortasında kill -9; page cache'te ne kaldı?
+process 5171 SIGKILL ile öldürüldü. Dosyanın page cache'teki kısmı:
+           Files: 1
+     Directories: 0
+  Resident Pages: 25344/65536  99M/256M  38.7%
+         Elapsed: 0.00144 seconds
+Sonuç: okunan sayfalar process ölse de cache'te kalır (sahibi çekirdek).
+Hemen ardından aynı dosyayı yeniden okuma:
+yontem,boyut_bayt,blok_bayt,sure_s,mbps,minflt,majflt,inblock_kb,checksum
+read,268435456,1048576,0.097615,2622.5,260,0,160768,5127a8b2b6bd8578
+
+### Test 5: olmayan dosya
+$ /home/user/BMU1301_24080410025/1-Kod/bin/pcbench -m read -f /var/tmp/pcbench/yok.bin
+HATA: open(/var/tmp/pcbench/yok.bin): No such file or directory (errno=2)
+çıkış kodu: 2
+
+### Test 6: dolu disk
+dd: error writing '/var/tmp/pcbench/kucuk_mnt/doldur.bin': No space left on device
+Disk doluluğu:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop0       56M   55M     0 100% /var/tmp/pcbench/kucuk_mnt
+$ /home/user/BMU1301_24080410025/1-Kod/bin/pcbench -m read -f /var/tmp/pcbench/kucuk_mnt/veri.bin
+read,16777216,1048576,0.010372,1542.7,260,0,16388,2460f06b9de1b205
+çıkış kodu: 0
+
+$ /home/user/BMU1301_24080410025/1-Kod/bin/pcbench -m mmap -f /var/tmp/pcbench/kucuk_mnt/veri.bin
+mmap,16777216,0,0.011120,1438.8,155,1,16388,2460f06b9de1b205
+çıkış kodu: 0
+
+$ /home/user/BMU1301_24080410025/1-Kod/bin/pcbench -m direct -f /var/tmp/pcbench/kucuk_mnt/veri.bin
+direct,16777216,1048576,0.011516,1389.4,260,0,16388,2460f06b9de1b205
+çıkış kodu: 0
+
+Bitti: /home/user/BMU1301_24080410025/1-Kod/cikti/hata_testleri.txt

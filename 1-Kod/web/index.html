@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Cache Ölçüm Paneli · BMU1301</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Page Cache’i Ölç: read, mmap, O_DIRECT</h1>
+    <p class="alt">BMU1301 İşletim Sistemleri · Yusuf SÜNBÜL</p>
+  </div>
+  <div id="rozetler"></div>
+</header>
+
+<nav>
+  <button class="sekme etkin" data-sekme="panel">Canlı panel</button>
+  <button class="sekme" data-sekme="olcum">Canlı ölçüm</button>
+  <button class="sekme" data-sekme="sonuc">Kayıtlı sonuçlar</button>
+  <button class="sekme" data-sekme="baski">Bellek baskısı</button>
+  <button class="sekme" data-sekme="hata">Hata testleri</button>
+</nav>
+
+<main>
+  <!-- 1. Canlı panel -->
+  <section id="panel" class="bolum etkin">
+    <div class="izgara iki">
+      <div class="kart">
+        <h2>Sistem belleği (canlı, /proc/meminfo)</h2>
+        <div id="bellek_kutular" class="kutular"></div>
+        <div id="bellek_grafik" class="grafik"></div>
+        <p class="not">Mavi çizgi page cache’teki dosya verisi (Cached); kesikli çizgiler çekirdeğin active ve inactive LRU listeleri. Bir dosyayı okuyunca mavi çizgi yükselir, drop_caches ile düşer.</p>
+      </div>
+      <div class="kart">
+        <h2>Test dosyalarının ne kadarı bellekte? (vmtouch)</h2>
+        <table id="dosya_tablo" class="tablo"></table>
+        <div class="dugmeler">
+          <button id="drop" class="tehlike">drop_caches (tüm cache’i boşalt)</button>
+          <button id="yenile">Yenile</button>
+        </div>
+        <p class="not"><b>Boşalt</b> = <code>vmtouch -e</code> (posix_fadvise DONTNEED), <b>Yükle</b> = <code>vmtouch -t</code>. Bu işlemler yalnız seçilen dosyayı etkiler.</p>
+      </div>
+    </div>
+    <div id="panel_mesaj" class="mesaj"></div>
+  </section>
+
+  <!-- 2. Canlı ölçüm -->
+  <section id="olcum" class="bolum">
+    <div class="kart">
+      <h2>pcbench ile ölçüm</h2>
+      <div class="form">
+        <label>Dosya boyutu (MiB)
+          <select id="o_boyut"><option>16</option><option>64</option><option selected>256</option><option>1024</option></select>
+        </label>
+        <label>Yöntem
+          <select id="o_yontem"><option value="read">read()</option><option value="mmap">mmap()</option><option value="direct">O_DIRECT</option></select>
+        </label>
+        <label>Önbellek
+          <select id="o_durum"><option value="soguk">soğuk (drop_caches sonra ölç)</option><option value="sicak">sıcak (önce bir kez oku)</option></select>
+        </label>
+        <button id="o_tek" class="ana">Ölç</button>
+        <button id="o_hepsi">Seçilen boyutta 6 koşulun hepsi</button>
+        <button id="o_temizle">Tabloyu temizle</button>
+      </div>
+      <div id="olcum_mesaj" class="mesaj"></div>
+    </div>
+    <div class="izgara iki">
+      <div class="kart">
+        <h2>Bu oturumdaki ölçümler</h2>
+        <div class="kaydir"><table id="olcum_tablo" class="tablo"></table></div>
+      </div>
+      <div class="kart">
+        <h2>Hız karşılaştırması (MiB/s, bu oturum)</h2>
+        <div id="olcum_grafik" class="grafik"></div>
+        <p class="not">Beklenen: sıcakta read ve mmap hızlanır, diskten okunan 0 olur; O_DIRECT sıcakta da dosyanın tamamını diskten okur.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Kayıtlı sonuçlar -->
+  <section id="sonuc" class="bolum">
+    <p class="not">Bu sekme <code>sonuclar/</code> klasöründeki CSV dosyalarını okur (raporda kullanılan veriler, her koşul n=5).</p>
+    <div class="izgara iki">
+      <div class="kart"><h2>Soğuk önbellek: hız (MiB/s)</h2><div id="g_soguk" class="grafik"></div></div>
+      <div class="kart"><h2>Sıcak önbellek: hız (MiB/s)</h2><div id="g_sicak" class="grafik"></div></div>
+      <div class="kart"><h2>En büyük dosyada diskten okunan veri (MiB)</h2><div id="g_disk" class="grafik"></div></div>
+      <div class="kart"><h2>vmtouch: 256 MiB dosyanın cache’teki oranı (%)</h2><div id="g_vmt" class="grafik"></div></div>
+      <div class="kart"><h2>Bellek baskısı (tekrar 1): A ve B dosyası (%)</h2><div id="g_baski" class="grafik"></div><div id="baski_ozet_k" class="not"></div></div>
+      <div class="kart"><h2>memory.max=128M altında iki okuma (MiB/s)</h2><div id="g_cg" class="grafik"></div></div>
+    </div>
+    <div class="kart"><h2>Özet tablo (ortalama ± std. sapma)</h2><div class="kaydir"><table id="ozet_tablo" class="tablo"></table></div></div>
+  </section>
+
+  <!-- 4. Bellek baskısı -->
+  <section id="baski" class="bolum">
+    <div class="kart">
+      <h2>Bellek baskısında page cache nasıl boşaltılıyor?</h2>
+      <p>Sınırlı bir cgroup’ta iki dosya cache’e alınır: <b>A</b> iki kez okunur (active listesi), <b>B</b> bir kez okunur (inactive listesi). Sonra memhog aynı grupta anonim bellek ister. Swap kapalı olduğu için çekirdek yalnız page cache’i geri kazanabilir.</p>
+      <div class="dugmeler"><button id="b_calistir" class="ana">Deneyi çalıştır (1 tekrar, ~15 sn)</button></div>
+      <div id="baski_mesaj" class="mesaj"></div>
+    </div>
+    <div class="izgara iki">
+      <div class="kart"><h2>Dosyaların cache’teki oranı (%)</h2><div id="b_grafik" class="grafik"></div></div>
+      <div class="kart"><h2>Grubun bellek sayaçları (MiB)</h2><div id="b_grafik2" class="grafik"></div></div>
+    </div>
+    <div class="kart"><h2>Betik çıktısı</h2><pre id="baski_cikti" class="cikti">Henüz çalıştırılmadı.</pre></div>
+  </section>
+
+  <!-- 5. Hata testleri -->
+  <section id="hata" class="bolum">
+    <div class="kart">
+      <h2>Kırılma testleri (hata_testleri.sh)</h2>
+      <table class="tablo">
+        <tr><th>Test</th><th>Beklenen davranış</th></tr>
+        <tr><td>Hizasız O_DIRECT (-b 1000)</td><td>EINVAL, açıklamalı mesaj, çıkış kodu 2</td></tr>
+        <tr><td>O_DIRECT + tmpfs</td><td>Çekirdek ≥ 6.6 kabul eder; tmpfs zaten bellektedir</td></tr>
+        <tr><td>mmap ile okurken dosyayı kısaltma</td><td>SIGBUS yakalanır, çıkış kodu 3</td></tr>
+        <tr><td>Okuma ortasında kill -9</td><td>Okunan sayfalar cache’te kalır (sahibi çekirdek)</td></tr>
+        <tr><td>Olmayan dosya</td><td>ENOENT, çıkış kodu 2</td></tr>
+        <tr><td>Dolu disk</td><td>Yazma ENOSPC, okuma etkilenmez</td></tr>
+      </table>
+      <div class="dugmeler"><button id="h_calistir" class="ana">Testleri çalıştır (~20 sn)</button></div>
+      <div id="hata_mesaj" class="mesaj"></div>
+    </div>
+    <div class="kart"><h2>Çıktı</h2><pre id="hata_cikti" class="cikti">Henüz çalıştırılmadı.</pre></div>
+  </section>
+</main>
+
+<footer>Sunucu: <code>sudo python3 web/sunucu.py</code> · yalnız 127.0.0.1 · deney betikleri geçici dizine yazar, teslim edilen veriler değişmez</footer>
+<script src="grafik.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>

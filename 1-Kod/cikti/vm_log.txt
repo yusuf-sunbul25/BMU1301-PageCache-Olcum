@@ -1,0 +1,14 @@
+VM ayarları kaydedildi: /home/user/BMU1301_24080410025/1-Kod/vm
+ag.txt
+bellek.txt
+cekirdek.txt
+cgroup.txt
+cpu.txt
+disk.txt
+dmi.txt
+fstab
+mount.txt
+os-release
+paketler.txt
+sanallastirma.txt
+sysctl_vm.txt

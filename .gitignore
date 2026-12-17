@@ -1,0 +1,17 @@
+# derleme çıktıları
+1-Kod/bin/
+__pycache__/
+# araç bağımlılıkları
+_rapor_araci/node_modules/
+_rapor_araci/package-lock.json
+# paketler, taslaklar ve kişisel notlar
+*.zip
+/BMU1301_24080410025_*
+_taslak_onizleme/
+_hazirlik/
+# sanal makine diskleri
+*.vdi
+*.vmdk
+*.qcow2
+*.ova
+*.iso

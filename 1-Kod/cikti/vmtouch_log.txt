@@ -1,0 +1,9 @@
+Adım 1: drop_caches sonrası (soğuk)                                0%  (0/65536 sayfa)  Cached=149 MiB
+Adım 2: dd ile ilk yarı okundu                                   50.4%  (33024/65536 sayfa)  Cached=278 MiB
+Adım 3: O_DIRECT ile tamamı okundu                               50.4%  (33024/65536 sayfa)  Cached=278 MiB
+Adım 4: read() ile tamamı okundu                                  100%  (65536/65536 sayfa)  Cached=405 MiB
+Adım 5: tekrar drop_caches                                           0%  (0/65536 sayfa)  Cached=148 MiB
+Adım 6: mmap ile tamamı okundu                                    100%  (65536/65536 sayfa)  Cached=405 MiB
+Adım 7: vmtouch -e (posix_fadvise DONTNEED)                          0%  (0/65536 sayfa)  Cached=149 MiB
+Adım 8: vmtouch -t (tamamı belleğe)                              100%  (65536/65536 sayfa)  Cached=405 MiB
+Bitti: /home/user/BMU1301_24080410025/1-Kod/sonuclar/vmtouch_kanit.csv, /home/user/BMU1301_24080410025/1-Kod/cikti/vmtouch_kanit.txt

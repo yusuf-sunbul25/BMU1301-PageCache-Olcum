@@ -1,0 +1,8 @@
+cgroup v1 /sys/fs/cgroup/memory/pcbench_sinir, sınır 128 MiB
+oom_kill=0
+== memory.stat (seçme)
+cache 132427776
+rss 0
+workingset_refault_file 1310735
+inactive_file 132120576
+active_file 307200

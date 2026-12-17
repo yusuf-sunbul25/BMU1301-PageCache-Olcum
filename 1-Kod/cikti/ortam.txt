@@ -1,0 +1,55 @@
+== Tarih
+2026-12-16T22:32:16+00:00
+== Çekirdek
+Linux vm 6.18.44-fc-v2641 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+== Dağıtım
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+== Sanallaştırma
+docker
+== CPU
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Processor @ 2.10GHz
+== Bellek
+               total        used        free      shared  buff/cache   available
+Mem:           16087         423       15502          16         411       15663
+Swap:              0           0           0
+== Veri dizini ve dosya sistemi
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vda       ext4  252G   11G   58G  16% /
+== Disk
+NAME    SIZE ROTA MODEL
+zram0     0B    0 
+vda     256G    1 
+vdb     9.8M    1 
+vdc   333.3M    1 
+vdd    49.9M    1 
+vde     776K    1 
+vdf     8.7M    1 
+vdg     9.8M    1 
+vdh     9.8M    1 
+== Okuma öngetirme (read_ahead_kb)
+/sys/block/loop0/queue/read_ahead_kb: 128
+/sys/block/loop1/queue/read_ahead_kb: 128
+/sys/block/loop2/queue/read_ahead_kb: 128
+/sys/block/loop3/queue/read_ahead_kb: 128
+/sys/block/loop4/queue/read_ahead_kb: 128
+/sys/block/loop5/queue/read_ahead_kb: 128
+/sys/block/loop6/queue/read_ahead_kb: 128
+/sys/block/loop7/queue/read_ahead_kb: 128
+/sys/block/vda/queue/read_ahead_kb: 128
+/sys/block/vdb/queue/read_ahead_kb: 8192
+/sys/block/vdc/queue/read_ahead_kb: 16
+/sys/block/vdd/queue/read_ahead_kb: 16
+/sys/block/vde/queue/read_ahead_kb: 512
+/sys/block/vdf/queue/read_ahead_kb: 512
+/sys/block/vdg/queue/read_ahead_kb: 8192
+/sys/block/vdh/queue/read_ahead_kb: 8192
+/sys/block/zram0/queue/read_ahead_kb: 128
+== VM ayarları
+vm.swappiness = 60
+vm.vfs_cache_pressure = 100
+vm.dirty_ratio = 20
+vm.dirty_background_ratio = 10
+vm.min_free_kbytes = 67584
+== Swap
+== Ayarlar: BOYUTLAR=16 64 256 1024 TEKRAR=5 BLOK=1M VERI=/var/tmp/pcbench

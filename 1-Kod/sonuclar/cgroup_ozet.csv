@@ -1,0 +1,5 @@
+kosul,okuma,n,mbps_ort,mbps_sd,disk_mb_ort,cache_yuzde_ort,cg_file_mb_ort
+sinirli,1,5,2738.6,151.6,1024.2,12.3,125.8
+sinirli,2,5,2501.7,163.2,1024.0,12.3,126.0
+sinirsiz,1,5,2369.2,228.6,1024.3,100.0,0.0
+sinirsiz,2,5,5415.8,303.4,0.0,100.0,0.0

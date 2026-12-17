@@ -1,0 +1,122 @@
+Ortam bilgisi: /home/user/BMU1301_24080410025/1-Kod/cikti/ortam.txt
+[  1/120]    16 MiB read   soguk once=    0%       32.0 MiB/s  majflt=0      disk=16384 KiB
+[  2/120]    16 MiB read   sicak once=  100%     4861.3 MiB/s  majflt=0      disk=0 KiB
+[  3/120]    16 MiB mmap   soguk once=    0%     2467.5 MiB/s  majflt=1      disk=16384 KiB
+[  4/120]    16 MiB mmap   sicak once=  100%     6846.5 MiB/s  majflt=0      disk=0 KiB
+[  5/120]    16 MiB direct soguk once=    0%     1162.6 MiB/s  majflt=0      disk=16384 KiB
+[  6/120]    16 MiB direct sicak once=  100%     1374.8 MiB/s  majflt=0      disk=16384 KiB
+[  7/120]    64 MiB read   soguk once=    0%       35.5 MiB/s  majflt=0      disk=65536 KiB
+[  8/120]    64 MiB read   sicak once=  100%     4579.7 MiB/s  majflt=0      disk=0 KiB
+[  9/120]    64 MiB mmap   soguk once=    0%     2003.7 MiB/s  majflt=1      disk=65536 KiB
+[ 10/120]    64 MiB mmap   sicak once=  100%     9139.4 MiB/s  majflt=0      disk=0 KiB
+[ 11/120]    64 MiB direct soguk once=    0%     1126.0 MiB/s  majflt=0      disk=65536 KiB
+[ 12/120]    64 MiB direct sicak once=  100%     1334.3 MiB/s  majflt=0      disk=65536 KiB
+[ 13/120]   256 MiB read   soguk once=    0%       41.5 MiB/s  majflt=0      disk=262144 KiB
+[ 14/120]   256 MiB read   sicak once=  100%     5758.7 MiB/s  majflt=0      disk=0 KiB
+[ 15/120]   256 MiB mmap   soguk once=    0%     2517.6 MiB/s  majflt=1      disk=262144 KiB
+[ 16/120]   256 MiB mmap   sicak once=  100%     6192.4 MiB/s  majflt=0      disk=0 KiB
+[ 17/120]   256 MiB direct soguk once=    0%     1104.5 MiB/s  majflt=0      disk=262144 KiB
+[ 18/120]   256 MiB direct sicak once=  100%     1146.6 MiB/s  majflt=0      disk=262144 KiB
+[ 19/120]  1024 MiB read   soguk once=    0%       38.9 MiB/s  majflt=0      disk=1048580 KiB
+[ 20/120]  1024 MiB read   sicak once=  100%     4620.2 MiB/s  majflt=0      disk=0 KiB
+[ 21/120]  1024 MiB mmap   soguk once=    0%     1999.1 MiB/s  majflt=1      disk=1048580 KiB
+[ 22/120]  1024 MiB mmap   sicak once=  100%     6646.3 MiB/s  majflt=0      disk=0 KiB
+[ 23/120]  1024 MiB direct soguk once=    0%     1078.3 MiB/s  majflt=0      disk=1048580 KiB
+[ 24/120]  1024 MiB direct sicak once=  100%     1206.6 MiB/s  majflt=0      disk=1048576 KiB
+[ 25/120]    16 MiB read   soguk once=    0%     1992.4 MiB/s  majflt=0      disk=16384 KiB
+[ 26/120]    16 MiB read   sicak once=  100%     4286.9 MiB/s  majflt=0      disk=0 KiB
+[ 27/120]    16 MiB mmap   soguk once=    0%     2024.2 MiB/s  majflt=1      disk=16384 KiB
+[ 28/120]    16 MiB mmap   sicak once=  100%     7328.7 MiB/s  majflt=0      disk=0 KiB
+[ 29/120]    16 MiB direct soguk once=    0%     1273.7 MiB/s  majflt=0      disk=16384 KiB
+[ 30/120]    16 MiB direct sicak once=  100%     1256.0 MiB/s  majflt=0      disk=16384 KiB
+[ 31/120]    64 MiB read   soguk once=    0%     2233.4 MiB/s  majflt=0      disk=65536 KiB
+[ 32/120]    64 MiB read   sicak once=  100%     4201.8 MiB/s  majflt=0      disk=0 KiB
+[ 33/120]    64 MiB mmap   soguk once=    0%     1781.2 MiB/s  majflt=1      disk=65536 KiB
+[ 34/120]    64 MiB mmap   sicak once=  100%     8517.5 MiB/s  majflt=0      disk=0 KiB
+[ 35/120]    64 MiB direct soguk once=    0%     1576.0 MiB/s  majflt=0      disk=65536 KiB
+[ 36/120]    64 MiB direct sicak once=  100%     1682.1 MiB/s  majflt=0      disk=65536 KiB
+[ 37/120]   256 MiB read   soguk once=    0%     2355.0 MiB/s  majflt=0      disk=262144 KiB
+[ 38/120]   256 MiB read   sicak once=  100%     5432.7 MiB/s  majflt=0      disk=0 KiB
+[ 39/120]   256 MiB mmap   soguk once=    0%     1922.7 MiB/s  majflt=1      disk=262144 KiB
+[ 40/120]   256 MiB mmap   sicak once=  100%     8234.3 MiB/s  majflt=0      disk=0 KiB
+[ 41/120]   256 MiB direct soguk once=    0%     1283.6 MiB/s  majflt=0      disk=262144 KiB
+[ 42/120]   256 MiB direct sicak once=  100%     1177.3 MiB/s  majflt=0      disk=262144 KiB
+[ 43/120]  1024 MiB read   soguk once=    0%     2009.0 MiB/s  majflt=0      disk=1048580 KiB
+[ 44/120]  1024 MiB read   sicak once=  100%     4758.0 MiB/s  majflt=0      disk=0 KiB
+[ 45/120]  1024 MiB mmap   soguk once=    0%     1806.4 MiB/s  majflt=1      disk=1048580 KiB
+[ 46/120]  1024 MiB mmap   sicak once=  100%     8018.1 MiB/s  majflt=0      disk=0 KiB
+[ 47/120]  1024 MiB direct soguk once=    0%     1258.4 MiB/s  majflt=0      disk=1048580 KiB
+[ 48/120]  1024 MiB direct sicak once=  100%     1131.2 MiB/s  majflt=0      disk=1048576 KiB
+[ 49/120]    16 MiB read   soguk once=    0%     2188.8 MiB/s  majflt=0      disk=16384 KiB
+[ 50/120]    16 MiB read   sicak once=  100%     4635.1 MiB/s  majflt=0      disk=0 KiB
+[ 51/120]    16 MiB mmap   soguk once=    0%     2135.7 MiB/s  majflt=1      disk=16384 KiB
+[ 52/120]    16 MiB mmap   sicak once=  100%     7884.1 MiB/s  majflt=0      disk=0 KiB
+[ 53/120]    16 MiB direct soguk once=    0%     1158.1 MiB/s  majflt=0      disk=16384 KiB
+[ 54/120]    16 MiB direct sicak once=  100%     1232.8 MiB/s  majflt=0      disk=16384 KiB
+[ 55/120]    64 MiB read   soguk once=    0%     2288.1 MiB/s  majflt=0      disk=65536 KiB
+[ 56/120]    64 MiB read   sicak once=  100%     4411.4 MiB/s  majflt=0      disk=0 KiB
+[ 57/120]    64 MiB mmap   soguk once=    0%     1921.6 MiB/s  majflt=1      disk=65536 KiB
+[ 58/120]    64 MiB mmap   sicak once=  100%     7235.0 MiB/s  majflt=0      disk=0 KiB
+[ 59/120]    64 MiB direct soguk once=    0%     1456.7 MiB/s  majflt=0      disk=65536 KiB
+[ 60/120]    64 MiB direct sicak once=  100%     1052.0 MiB/s  majflt=0      disk=65536 KiB
+[ 61/120]   256 MiB read   soguk once=    0%     2391.9 MiB/s  majflt=0      disk=262144 KiB
+[ 62/120]   256 MiB read   sicak once=  100%     4546.6 MiB/s  majflt=0      disk=0 KiB
+[ 63/120]   256 MiB mmap   soguk once=    0%     1924.8 MiB/s  majflt=1      disk=262144 KiB
+[ 64/120]   256 MiB mmap   sicak once=  100%     8622.1 MiB/s  majflt=0      disk=0 KiB
+[ 65/120]   256 MiB direct soguk once=    0%      961.6 MiB/s  majflt=0      disk=262144 KiB
+[ 66/120]   256 MiB direct sicak once=  100%      915.1 MiB/s  majflt=0      disk=262144 KiB
+[ 67/120]  1024 MiB read   soguk once=    0%     1958.6 MiB/s  majflt=0      disk=1048580 KiB
+[ 68/120]  1024 MiB read   sicak once=  100%     4972.6 MiB/s  majflt=0      disk=0 KiB
+[ 69/120]  1024 MiB mmap   soguk once=    0%     1860.7 MiB/s  majflt=1      disk=1048580 KiB
+[ 70/120]  1024 MiB mmap   sicak once=  100%     6363.1 MiB/s  majflt=0      disk=0 KiB
+[ 71/120]  1024 MiB direct soguk once=    0%     1133.1 MiB/s  majflt=0      disk=1048580 KiB
+[ 72/120]  1024 MiB direct sicak once=  100%     1364.4 MiB/s  majflt=0      disk=1048576 KiB
+[ 73/120]    16 MiB read   soguk once=    0%     2222.9 MiB/s  majflt=0      disk=16384 KiB
+[ 74/120]    16 MiB read   sicak once=  100%     4424.6 MiB/s  majflt=0      disk=0 KiB
+[ 75/120]    16 MiB mmap   soguk once=    0%     1891.1 MiB/s  majflt=1      disk=16384 KiB
+[ 76/120]    16 MiB mmap   sicak once=  100%     6137.6 MiB/s  majflt=0      disk=0 KiB
+[ 77/120]    16 MiB direct soguk once=    0%     1414.7 MiB/s  majflt=0      disk=16384 KiB
+[ 78/120]    16 MiB direct sicak once=  100%     1247.0 MiB/s  majflt=0      disk=16384 KiB
+[ 79/120]    64 MiB read   soguk once=    0%     2357.5 MiB/s  majflt=0      disk=65536 KiB
+[ 80/120]    64 MiB read   sicak once=  100%     4691.3 MiB/s  majflt=0      disk=0 KiB
+[ 81/120]    64 MiB mmap   soguk once=    0%     2205.2 MiB/s  majflt=1      disk=65536 KiB
+[ 82/120]    64 MiB mmap   sicak once=  100%     5934.0 MiB/s  majflt=0      disk=0 KiB
+[ 83/120]    64 MiB direct soguk once=    0%     1157.7 MiB/s  majflt=0      disk=65536 KiB
+[ 84/120]    64 MiB direct sicak once=  100%     1249.6 MiB/s  majflt=0      disk=65536 KiB
+[ 85/120]   256 MiB read   soguk once=    0%     2334.0 MiB/s  majflt=0      disk=262144 KiB
+[ 86/120]   256 MiB read   sicak once=  100%     5087.8 MiB/s  majflt=0      disk=0 KiB
+[ 87/120]   256 MiB mmap   soguk once=    0%     2332.1 MiB/s  majflt=1      disk=262144 KiB
+[ 88/120]   256 MiB mmap   sicak once=  100%     7879.1 MiB/s  majflt=0      disk=0 KiB
+[ 89/120]   256 MiB direct soguk once=    0%     1377.4 MiB/s  majflt=0      disk=262144 KiB
+[ 90/120]   256 MiB direct sicak once=  100%     1231.6 MiB/s  majflt=0      disk=262144 KiB
+[ 91/120]  1024 MiB read   soguk once=    0%     2151.6 MiB/s  majflt=0      disk=1048580 KiB
+[ 92/120]  1024 MiB read   sicak once=  100%     5572.6 MiB/s  majflt=0      disk=0 KiB
+[ 93/120]  1024 MiB mmap   soguk once=    0%     1953.3 MiB/s  majflt=1      disk=1048580 KiB
+[ 94/120]  1024 MiB mmap   sicak once=  100%     7859.5 MiB/s  majflt=0      disk=0 KiB
+[ 95/120]  1024 MiB direct soguk once=    0%     1134.1 MiB/s  majflt=0      disk=1048580 KiB
+[ 96/120]  1024 MiB direct sicak once=  100%     1205.9 MiB/s  majflt=0      disk=1048576 KiB
+[ 97/120]    16 MiB read   soguk once=    0%     1879.2 MiB/s  majflt=0      disk=16384 KiB
+[ 98/120]    16 MiB read   sicak once=  100%     4817.2 MiB/s  majflt=0      disk=0 KiB
+[ 99/120]    16 MiB mmap   soguk once=    0%     2064.8 MiB/s  majflt=1      disk=16384 KiB
+[100/120]    16 MiB mmap   sicak once=  100%     7408.3 MiB/s  majflt=0      disk=0 KiB
+[101/120]    16 MiB direct soguk once=    0%     1200.8 MiB/s  majflt=0      disk=16384 KiB
+[102/120]    16 MiB direct sicak once=  100%     1494.2 MiB/s  majflt=0      disk=16384 KiB
+[103/120]    64 MiB read   soguk once=    0%     2144.7 MiB/s  majflt=0      disk=65536 KiB
+[104/120]    64 MiB read   sicak once=  100%     4792.1 MiB/s  majflt=0      disk=0 KiB
+[105/120]    64 MiB mmap   soguk once=    0%     2006.3 MiB/s  majflt=1      disk=65536 KiB
+[106/120]    64 MiB mmap   sicak once=  100%     7507.5 MiB/s  majflt=0      disk=0 KiB
+[107/120]    64 MiB direct soguk once=    0%     1412.7 MiB/s  majflt=0      disk=65536 KiB
+[108/120]    64 MiB direct sicak once=  100%     1303.5 MiB/s  majflt=0      disk=65536 KiB
+[109/120]   256 MiB read   soguk once=    0%     2350.7 MiB/s  majflt=0      disk=262144 KiB
+[110/120]   256 MiB read   sicak once=  100%     4748.8 MiB/s  majflt=0      disk=0 KiB
+[111/120]   256 MiB mmap   soguk once=    0%     2284.8 MiB/s  majflt=1      disk=262144 KiB
+[112/120]   256 MiB mmap   sicak once=  100%     6467.4 MiB/s  majflt=0      disk=0 KiB
+[113/120]   256 MiB direct soguk once=    0%     1246.1 MiB/s  majflt=0      disk=262144 KiB
+[114/120]   256 MiB direct sicak once=  100%      976.5 MiB/s  majflt=0      disk=262144 KiB
+[115/120]  1024 MiB read   soguk once=    0%     2137.1 MiB/s  majflt=0      disk=1048580 KiB
+[116/120]  1024 MiB read   sicak once=  100%     5068.7 MiB/s  majflt=0      disk=0 KiB
+[117/120]  1024 MiB mmap   soguk once=    0%     2055.6 MiB/s  majflt=1      disk=1048580 KiB
+[118/120]  1024 MiB mmap   sicak once=  100%     7984.6 MiB/s  majflt=0      disk=0 KiB
+[119/120]  1024 MiB direct soguk once=    0%     1247.4 MiB/s  majflt=0      disk=1048580 KiB
+[120/120]  1024 MiB direct sicak once=  100%     1199.7 MiB/s  majflt=0      disk=1048576 KiB
+Bitti: /home/user/BMU1301_24080410025/1-Kod/sonuclar/olcum.csv  (120 ölçüm)

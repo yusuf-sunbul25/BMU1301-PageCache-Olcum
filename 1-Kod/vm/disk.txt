@@ -1,0 +1,40 @@
+$ bash -c lsblk -o NAME,SIZE,TYPE,ROTA,SCHED,MODEL,MOUNTPOINT; echo; df -hT; echo; for q in /sys/block/*/queue; do d=$(basename $(dirname $q)); echo "$d: scheduler=$(cat $q/scheduler) read_ahead_kb=$(cat $q/read_ahead_kb) logical_block=$(cat $q/logical_block_size) max_sectors_kb=$(cat $q/max_sectors_kb)"; done
+NAME    SIZE TYPE ROTA SCHED       MODEL MOUNTPOINT
+zram0     0B disk    0                   
+vda     256G disk    1 mq-deadline       /
+vdb     9.8M disk    1 mq-deadline       /opt/rclone
+vdc   333.3M disk    1 mq-deadline       /opt/claude-code
+vdd    49.9M disk    1 mq-deadline       /opt/env-runner
+vde     776K disk    1 mq-deadline       /mnt/skills/public
+vdf     8.7M disk    1 mq-deadline       /mnt/skills/examples
+vdg     9.8M disk    1 mq-deadline       
+vdh     9.8M disk    1 mq-deadline       
+
+Filesystem              Type     Size  Used Avail Use% Mounted on
+tmpfs                   tmpfs     16G     0   16G   0% /dev/shm
+/dev/vda                ext4     252G   11G   58G  16% /
+/dev/vdc                ext4     333M  302M   24M  93% /opt/claude-code
+/dev/vdd                ext4      49M   33M   16M  68% /opt/env-runner
+model_tools_unavailable tmpfs    4.0K     0  4.0K   0% /mnt/sandboxing/model_tools_env/v1/python
+tmpfs                   tmpfs    7.9G     0  7.9G   0% /sys/fs/cgroup
+tmpfs                   tmpfs    1.0M     0  1.0M   0% /run/sandbox-telemetry
+overlay                 overlay  252G   11G   58G  16% /root/.claude/uploads/60743321-c49a-5028-9f69-0dac3484cb3b
+
+loop0: scheduler=[none] mq-deadline kyber  read_ahead_kb=128 logical_block=512 max_sectors_kb=1280
+loop1: scheduler=[none] mq-deadline kyber  read_ahead_kb=128 logical_block=512 max_sectors_kb=1280
+loop2: scheduler=[none] mq-deadline kyber  read_ahead_kb=128 logical_block=512 max_sectors_kb=1280
+loop3: scheduler=[none] mq-deadline kyber  read_ahead_kb=128 logical_block=512 max_sectors_kb=1280
+loop4: scheduler=[none] mq-deadline kyber  read_ahead_kb=128 logical_block=512 max_sectors_kb=1280
+loop5: scheduler=[none] mq-deadline kyber  read_ahead_kb=128 logical_block=512 max_sectors_kb=1280
+loop6: scheduler=[none] mq-deadline kyber  read_ahead_kb=128 logical_block=512 max_sectors_kb=1280
+loop7: scheduler=[none] mq-deadline kyber  read_ahead_kb=128 logical_block=512 max_sectors_kb=1280
+vda: scheduler=none [mq-deadline] kyber  read_ahead_kb=128 logical_block=512 max_sectors_kb=4096
+vdb: scheduler=none [mq-deadline] kyber  read_ahead_kb=8192 logical_block=512 max_sectors_kb=4096
+vdc: scheduler=none [mq-deadline] kyber  read_ahead_kb=16 logical_block=512 max_sectors_kb=4096
+vdd: scheduler=none [mq-deadline] kyber  read_ahead_kb=16 logical_block=512 max_sectors_kb=4096
+vde: scheduler=none [mq-deadline] kyber  read_ahead_kb=512 logical_block=512 max_sectors_kb=4096
+vdf: scheduler=none [mq-deadline] kyber  read_ahead_kb=512 logical_block=512 max_sectors_kb=4096
+vdg: scheduler=none [mq-deadline] kyber  read_ahead_kb=8192 logical_block=512 max_sectors_kb=4096
+vdh: scheduler=none [mq-deadline] kyber  read_ahead_kb=8192 logical_block=512 max_sectors_kb=4096
+cat: /sys/block/zram0/queue/scheduler: No such file or directory
+zram0: scheduler= read_ahead_kb=128 logical_block=4096 max_sectors_kb=124

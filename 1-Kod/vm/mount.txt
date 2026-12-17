@@ -1,0 +1,30 @@
+$ findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS
+TARGET                                                       SOURCE                                                               FSTYPE   OPTIONS
+/                                                            /dev/vda                                                             ext4     rw,relatime,discard,nobarrier,no_prefetch_block_bitmaps,resv_strict,resuid=65534,resgid=65534
+|-/proc                                                      proc                                                                 proc     rw,relatime
+|-/sys                                                       sysfs                                                                sysfs    rw,relatime
+| `-/sys/fs/cgroup                                           tmpfs                                                                tmpfs    rw,relatime,mode=755
+|   |-/sys/fs/cgroup/cpu                                     cgroup                                                               cgroup   rw,relatime,cpu
+|   |-/sys/fs/cgroup/cpuacct                                 cgroup                                                               cgroup   rw,relatime,cpuacct
+|   |-/sys/fs/cgroup/cpuset                                  cgroup                                                               cgroup   rw,relatime,cpuset
+|   |-/sys/fs/cgroup/memory                                  cgroup                                                               cgroup   rw,relatime,memory
+|   |-/sys/fs/cgroup/devices                                 cgroup                                                               cgroup   rw,relatime,devices
+|   |-/sys/fs/cgroup/freezer                                 cgroup                                                               cgroup   rw,relatime,freezer
+|   |-/sys/fs/cgroup/blkio                                   cgroup                                                               cgroup   rw,relatime,blkio
+|   |-/sys/fs/cgroup/pids                                    cgroup                                                               cgroup   rw,relatime,pids
+|   |-/sys/fs/cgroup/systemd                                 cgroup                                                               cgroup   rw,relatime,name=systemd
+|   `-/sys/fs/cgroup/unified                                 cgroup2                                                              cgroup2  rw,relatime
+|-/dev                                                       devtmpfs                                                             devtmpfs rw,relatime,size=8224964k,nr_inodes=2056241,mode=755
+| |-/dev/shm                                                 tmpfs                                                                tmpfs    rw,relatime,size=16473152k
+| | `-/dev/shm                                               tmpfs                                                                tmpfs    rw,relatime,size=16473152k
+| `-/dev/pts                                                 devpts                                                               devpts   rw,relatime,mode=600,ptmxmode=000
+|   `-/dev/pts                                               devpts                                                               devpts   rw,relatime,mode=600,ptmxmode=000
+|-/opt/rclone                                                /dev/vdb                                                             squashfs ro,relatime,errors=continue
+|-/opt/claude-code                                           /dev/vdc                                                             ext4     ro,nosuid,nodev,relatime,nodelalloc,norecovery,resv_strict
+|-/opt/env-runner                                            /dev/vdd                                                             ext4     ro,nosuid,nodev,relatime,nodelalloc,norecovery,resv_strict
+|-/mnt/skills/public                                         /dev/vde                                                             squashfs ro,relatime,errors=continue
+|-/mnt/skills/examples                                       /dev/vdf                                                             squashfs ro,relatime,errors=continue
+|-/mnt/sandboxing/model_tools_env/v1/python                  model_tools_unavailable                                              tmpfs    ro,nosuid,nodev,relatime,size=4k,mode=755
+|-/run/sandbox-telemetry                                     tmpfs                                                                tmpfs    rw,nosuid,nodev,noexec,relatime,size=1024k,mode=755,uid=64321,gid=64321
+|-/var/lib/claude-uploads/543818a2146663fa.disk              /dev/vda[/root/.claude/uploads/60743321-c49a-5028-9f69-0dac3484cb3b] ext4     rw,relatime,discard,nobarrier,no_prefetch_block_bitmaps,resv_strict,resuid=65534,resgid=65534
+`-/root/.claude/uploads/60743321-c49a-5028-9f69-0dac3484cb3b overlay                                                              overlay  rw,nosuid,nodev,relatime,lowerdir=/var/lib/claude-uploads/543818a2146663fa.open/names::/var/lib/claude-uploads/543818a2146663fa.open/gate::/var/lib/claude-uploads/543818a2146663fa.open/bytes,upperdir=.,workdir=/var/lib/claude-uploads/543818a2146663fa.work

@@ -1,0 +1,13 @@
+UYARI: cgroup v1: pgscan/pgsteal sayaçları grupta yok (0 yazılır).
+cgroup v1: /sys/fs/cgroup/memory/pcbench_baski, sınır 768 MiB
+--- Tekrar 1: grup sınırı 768 MiB, memhog hedefi 672 MiB (A=100% B=100%, active_file=256 MiB, inactive_file=256 MiB)
+    son: A=36.7% B=0%  pgsteal=+0 sayfa  B<%50 @3.04s  A<%50 @5.24s  A yeniden okuma=0.094573s (diskten 165888 KiB)  oom_kill=0
+--- Tekrar 2: grup sınırı 768 MiB, memhog hedefi 672 MiB (A=100% B=100%, active_file=256 MiB, inactive_file=256 MiB)
+    son: A=36.6% B=0%  pgsteal=+0 sayfa  B<%50 @3.04s  A<%50 @5.26s  A yeniden okuma=0.096576s (diskten 166144 KiB)  oom_kill=0
+--- Tekrar 3: grup sınırı 768 MiB, memhog hedefi 672 MiB (A=100% B=100%, active_file=256 MiB, inactive_file=256 MiB)
+    son: A=36.7% B=0%  pgsteal=+0 sayfa  B<%50 @3.04s  A<%50 @5.25s  A yeniden okuma=0.086112s (diskten 165888 KiB)  oom_kill=0
+--- Tekrar 4: grup sınırı 768 MiB, memhog hedefi 672 MiB (A=100% B=100%, active_file=256 MiB, inactive_file=256 MiB)
+    son: A=36.6% B=0%  pgsteal=+0 sayfa  B<%50 @3.04s  A<%50 @5.27s  A yeniden okuma=0.093307s (diskten 166144 KiB)  oom_kill=0
+--- Tekrar 5: grup sınırı 768 MiB, memhog hedefi 672 MiB (A=100% B=100%, active_file=256 MiB, inactive_file=256 MiB)
+    son: A=36.7% B=0%  pgsteal=+0 sayfa  B<%50 @3.04s  A<%50 @5.26s  A yeniden okuma=0.089759s (diskten 165888 KiB)  oom_kill=0
+Bitti: /home/user/BMU1301_24080410025/1-Kod/sonuclar/baski.csv, /home/user/BMU1301_24080410025/1-Kod/sonuclar/baski_ozet.csv

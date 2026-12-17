@@ -1,0 +1,88 @@
+### Adım 1: drop_caches sonrası (soğuk)
+$ vmtouch -v /var/tmp/pcbench/test_256M.bin
+/var/tmp/pcbench/test_256M.bin
+[                                                            ] 0/65536[                                                            ] 0/65536
+
+           Files: 1
+     Directories: 0
+  Resident Pages: 0/65536  0/256M  0%
+         Elapsed: 0.00059 seconds
+Cached: 149 MiB
+
+### Adım 2: dd ile ilk yarı okundu
+$ vmtouch -v /var/tmp/pcbench/test_256M.bin
+/var/tmp/pcbench/test_256M.bin
+[OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOo                             ] 33024/65536[OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOo                             ] 33024/65536
+
+           Files: 1
+     Directories: 0
+  Resident Pages: 33024/65536  129M/256M  50.4%
+         Elapsed: 0.001287 seconds
+Cached: 278 MiB
+
+### Adım 3: O_DIRECT ile tamamı okundu
+$ vmtouch -v /var/tmp/pcbench/test_256M.bin
+/var/tmp/pcbench/test_256M.bin
+[OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOo                             ] 33024/65536[OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOo                             ] 33024/65536
+
+           Files: 1
+     Directories: 0
+  Resident Pages: 33024/65536  129M/256M  50.4%
+         Elapsed: 0.002038 seconds
+Cached: 278 MiB
+
+### Adım 4: read() ile tamamı okundu
+$ vmtouch -v /var/tmp/pcbench/test_256M.bin
+/var/tmp/pcbench/test_256M.bin
+[OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO] 65536/65536[OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO] 65536/65536
+
+           Files: 1
+     Directories: 0
+  Resident Pages: 65536/65536  256M/256M  100%
+         Elapsed: 0.002168 seconds
+Cached: 405 MiB
+
+### Adım 5: tekrar drop_caches
+$ vmtouch -v /var/tmp/pcbench/test_256M.bin
+/var/tmp/pcbench/test_256M.bin
+[                                                            ] 0/65536[                                                            ] 0/65536
+
+           Files: 1
+     Directories: 0
+  Resident Pages: 0/65536  0/256M  0%
+         Elapsed: 0.000621 seconds
+Cached: 148 MiB
+
+### Adım 6: mmap ile tamamı okundu
+$ vmtouch -v /var/tmp/pcbench/test_256M.bin
+/var/tmp/pcbench/test_256M.bin
+[OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO] 65536/65536[OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO] 65536/65536
+
+           Files: 1
+     Directories: 0
+  Resident Pages: 65536/65536  256M/256M  100%
+         Elapsed: 0.001647 seconds
+Cached: 405 MiB
+
+### Adım 7: vmtouch -e (posix_fadvise DONTNEED)
+$ vmtouch -v /var/tmp/pcbench/test_256M.bin
+/var/tmp/pcbench/test_256M.bin
+[                                                            ] 0/65536[                                                            ] 0/65536
+
+           Files: 1
+     Directories: 0
+  Resident Pages: 0/65536  0/256M  0%
+         Elapsed: 0.000578 seconds
+Cached: 149 MiB
+
+### Adım 8: vmtouch -t (tamamı belleğe)
+$ vmtouch -v /var/tmp/pcbench/test_256M.bin
+/var/tmp/pcbench/test_256M.bin
+[OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO] 65536/65536[OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO] 65536/65536
+
+           Files: 1
+     Directories: 0
+  Resident Pages: 65536/65536  256M/256M  100%
+         Elapsed: 0.002109 seconds
+Cached: 405 MiB
+
